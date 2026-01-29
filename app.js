@@ -301,7 +301,18 @@ function bindUI() {
 }
 
 async function main() {
-  db = await loadJSON(DATA_URL);
+  // Prefer loading JSON via fetch (works on GitHub Pages / any web server).
+  // If fetch fails (common on file://), fall back to window.QUESTION_BANK (preloaded via questions.js).
+  try {
+    db = await loadJSON(DATA_URL);
+  } catch (e) {
+    if (window.QUESTION_BANK && window.QUESTION_BANK.questions) {
+      console.warn('Fetch failed; using embedded QUESTION_BANK fallback.', e);
+      db = window.QUESTION_BANK;
+    } else {
+      throw e;
+    }
+  }
 
   // exam dropdown
   const exams = uniqueExams(db.questions);
