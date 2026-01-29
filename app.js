@@ -319,5 +319,21 @@ async function main() {
 
 main().catch(err => {
   console.error(err);
-  setFeedback('載入題庫失敗：' + String(err));
+  // Common causes:
+  // 1) Opened via file:// (browser blocks fetch for local files)
+  // 2) data/questions.json not present at the served path (404)
+  if (location && location.protocol === 'file:') {
+    setFeedback(
+      '載入題庫失敗：你現在是用「直接開啟檔案(file://)」方式打開，瀏覽器會擋住 fetch 讀取 JSON。\n\n' +
+      '解法（擇一）：\n' +
+      '1) 在此資料夾開啟終端機：python -m http.server 8000，再開 http://localhost:8000\n' +
+      '2) 用 VS Code 的 Live Server\n\n' +
+      '原始錯誤：' + String(err)
+    );
+  } else {
+    setFeedback(
+      '載入題庫失敗：可能是 data/questions.json 路徑不存在或被擋（可打開 DevTools → Network 看是否 404）。\n\n' +
+      '原始錯誤：' + String(err)
+    );
+  }
 });
