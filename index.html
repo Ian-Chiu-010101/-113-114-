@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>醫學(五) 題庫</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>醫學(五) 互動式題庫</h1>
+    <div class="controls">
+      <label>題庫：
+        <select id="examFilter"></select>
+      </label>
+      <label>模式：
+        <select id="modeSelect">
+          <option value="all">全部題目</option>
+          <option value="wrong">只做錯題</option>
+        </select>
+      </label>
+      <button id="btnRandom">隨機一題</button>
+      <button id="btnResetSession">重置本次作答統計</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="questionCard" aria-live="polite">
+      <div class="meta">
+        <span id="qMeta"></span>
+        <span id="qSource"></span>
+      </div>
+      <div class="stem" id="qStem"></div>
+      <form id="optionsForm" class="options"></form>
+
+      <div class="actions">
+        <button id="btnCheck" type="button">確認答案</button>
+        <button id="btnShowAnswer" type="button">顯示正解</button>
+        <button id="btnNext" type="button">下一題（隨機）</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <section class="card">
+      <h2>統計</h2>
+      <div class="stats">
+        <div>本次作答：<span id="statAnswered">0</span></div>
+        <div>答對：<span id="statCorrect">0</span></div>
+        <div>正確率：<span id="statAcc">0%</span></div>
+        <div>錯題累積（跨次保存）：<span id="statWrongPool">0</span></div>
+      </div>
+
+      <div class="wrong-tools">
+        <button id="btnClearWrongPool" type="button">清空錯題池（localStorage）</button>
+        <button id="btnExportWrong" type="button">匯出錯題池</button>
+        <label class="import">
+          匯入錯題池
+          <input id="importWrong" type="file" accept="application/json" />
+        </label>
+      </div>
+
+      <details>
+        <summary>錯題清單（點開查看）</summary>
+        <div id="wrongList" class="wrong-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>資料來源：你上傳的考題/答案 PDF（113-1, 113-2, 114-1, 114-2）。錯題池與作答統計保存在你的瀏覽器 localStorage。</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

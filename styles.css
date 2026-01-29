@@ -1,0 +1,29 @@
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f7f9;color:#111}
+header{padding:16px 16px 8px}
+h1{margin:0 0 12px;font-size:20px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls select,.controls button{padding:8px 10px;border:1px solid #c9cdd3;border-radius:8px;background:#fff}
+main{padding:8px 16px 16px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:980px){main{grid-template-columns:1.2fr .8fr;align-items:start}}
+.card{background:#fff;border:1px solid #e3e6eb;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#555;margin-bottom:8px}
+.stem{white-space:pre-wrap;line-height:1.5;font-size:16px;margin:6px 0 12px}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #e3e6eb;border-radius:10px;cursor:pointer}
+.option input{margin-top:3px}
+.option:hover{background:#fafbfc}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions button{padding:9px 12px;border:1px solid #c9cdd3;border-radius:10px;background:#fff;cursor:pointer}
+.actions button.primary{background:#111;color:#fff;border-color:#111}
+.feedback{margin-top:10px;white-space:pre-wrap;line-height:1.45}
+.feedback.ok{color:#0b6b2c}
+.feedback.bad{color:#b00020}
+.stats{display:grid;gap:6px;font-size:14px}
+.wrong-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wrong-tools button,.wrong-tools .import{padding:8px 10px;border:1px solid #c9cdd3;border-radius:10px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.wrong-tools input{display:none}
+.wrong-list{margin-top:10px;display:grid;gap:8px}
+.wrong-item{border:1px solid #e3e6eb;border-radius:10px;padding:10px}
+.wrong-item .top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#555;margin-bottom:6px}
+.wrong-item button{padding:6px 8px;border:1px solid #c9cdd3;border-radius:8px;background:#fff;cursor:pointer}
+footer{padding:10px 16px 20px;color:#666}
